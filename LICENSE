@@ -1,0 +1,19 @@
+FarPaw - licence for the ready program
+
+Copyright (c) 2026 Drhvosh. All rights reserved.
+
+1. You may download FarPaw, install it on any number of computers and use it free of charge, at home or at work.
+
+2. Without written permission from the author you may not
+   - sell or rent it, or offer it as part of a paid product or service;
+   - publish it or a changed copy of it anywhere else. You are welcome to link to the page where the author publishes it;
+   - change it, decompile it or take it apart, except where the law gives you that right regardless of this licence;
+   - use it, or anything taken out of it, to train or test machine learning models.
+
+3. Its source code is not published, and this licence gives no right to it.
+
+4. The libraries of others inside the program stay under their own licences. They are listed in the folder "licenses" of the archive, and nothing here takes away a right
+   that those licences give you.
+
+5. THE PROGRAM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. TO THE EXTENT THE LAW ALLOWS, THE AUTHOR IS NOT LIABLE FOR ANY CLAIM OR DAMAGE THAT ARISES
+   FROM THE PROGRAM OR FROM ITS USE. Whoever knows the password of a host can do everything on that computer that its user can: choose the password with that in mind.
