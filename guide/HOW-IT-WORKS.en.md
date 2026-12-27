@@ -1,6 +1,6 @@
 # How FarPaw works
 
-The source code is not published. This page tells what is inside, where the delay was hiding, what was hard, and what was measured. [Русская версия](HOW-IT-WORKS.ru.md)
+FarPaw is made by its owner, who has the ideas, decides and tests, together with Claude, the AI of Anthropic, which writes the code. The source code is not published. This page tells what is inside, where the delay was hiding, what was hard, and what was measured. [Русская версия](HOW-IT-WORKS.ru.md)
 
 ## The way of a picture
 

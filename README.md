@@ -9,7 +9,9 @@ You see the screen of one Windows PC on another and work there with your mouse a
 
 ## Why another one
 
-It was made by one person for his own computers, because he wanted less delay, sharper text and less traffic than what he had. He and the first friend who tried it now prefer it to Parsec and Moonlight on their own machines. That is the impression of two people and not a benchmark, so try it on yours: `Ctrl+Alt+Shift+S` shows the delay and the traffic as they are.
+It began with one person and his own computers, because he wanted less delay, sharper text and less traffic than what he had. He and the first friend who tried it now prefer it to Parsec and Moonlight on their own machines. That is the impression of two people and not a benchmark, so try it on yours: `Ctrl+Alt+Shift+S` shows the delay and the traffic as they are.
+
+FarPaw is made by two: the ideas, the decisions and the testing on real computers are his, and the code is written by [Claude](https://claude.com), the AI of Anthropic.
 
 ## What it does
 
