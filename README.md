@@ -1,9 +1,9 @@
 <p align="center"><img src="images/farpaw.png" width="120" alt="FarPaw"></p>
 <h1 align="center">FarPaw</h1>
 <p align="center">A remote desktop for the home network: a paw that reaches the other computer.</p>
-<p align="center"><b><a href="https://github.com/Drhvosh/FarPaw/releases/latest">Download</a></b> · <a href="guide/GUIDE.en.md">Guide</a> · <a href="README.ru.md">Русский</a> · <a href="for-assistants/FOR-ASSISTANTS.md">For AI assistants</a></p>
+<p align="center"><b><a href="https://github.com/Drhvosh/FarPaw/releases/latest">Download</a></b> · <a href="guide/GUIDE.en.md">Guide</a> · <a href="guide/HOW-IT-WORKS.en.md">How it works</a> · <a href="README.ru.md">Русский</a> · <a href="for-assistants/FOR-ASSISTANTS.md">For AI assistants</a></p>
 
-![Six computers in a grid](guide/images/grid.png)
+![The tests, recorded from the client's window](guide/images/tests.webp)
 
 You see the screen of one Windows PC on another and work there with your mouse and keyboard, with very little delay. Free, without an account and without a cloud: the picture never leaves your network.
 
@@ -13,7 +13,7 @@ It was made by one person for his own computers, because he wanted less delay, s
 
 ## What it does
 
-- **Little delay.** The graphics card captures, compresses and shows the picture (AMD, NVIDIA or Intel, H.264 or H.265). Without a suitable card the processor does it.
+- **Little delay.** 4 to 5 ms from screen to screen, as the program itself measures it on [the two PCs described here](guide/HOW-IT-WORKS.en.md#what-was-measured). The graphics card captures, compresses and shows the picture (AMD, NVIDIA or Intel, H.264 or H.265). Without a suitable card the processor does it.
 - **Sharp text, little traffic.** With an AMD or NVIDIA card in the host the picture keeps a constant quality, and a screen that stands still costs next to nothing.
 - **Many computers at once,** each in a window of its own, and a grid to arrange them. Drag a computer from the list into a cell, and it opens there.
 - **Files:** drag them onto the picture, and they are on the desktop of the other computer.
@@ -21,6 +21,8 @@ It was made by one person for his own computers, because he wanted less delay, s
 - **Finds your computers by itself** and comes back by itself after bad Wi-Fi, a restart or a crashed graphics driver.
 - **Updates all your computers with one button,** and never without it. Every update is signed, and every computer checks that by itself.
 - **Calls:** a script or an AI agent on the PC can call you with a card, a sound or an alarm.
+
+![Six computers in a grid](guide/images/grid.png)
 
 | The list of machines | The grid | The updates |
 |---|---|---|
@@ -36,7 +38,7 @@ You need two PCs with 64-bit Windows 10 or 11 in the same network, better by cab
 
 The programs are not code-signed, so Windows may say "Windows protected your PC". Choose **More info**, then **Run anyway**. The SHA-256 of the archive stands in the release notes.
 
-Everything else is in the guide: **[English](guide/GUIDE.en.md)** · **[Русский](guide/GUIDE.ru.md)**. The same pages are in the archive.
+Everything else is in the guide: **[English](guide/GUIDE.en.md)** · **[Русский](guide/GUIDE.ru.md)**. The same pages are in the archive. What is inside, what was hard and what was measured: **[How FarPaw works](guide/HOW-IT-WORKS.en.md)**.
 
 ## Do you work with an AI assistant?
 
