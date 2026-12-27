@@ -60,4 +60,4 @@ Give it [FOR-ASSISTANTS.md](for-assistants/FOR-ASSISTANTS.md): how to set FarPaw
 
 ## Licence
 
-Free to use, at home and at work. Selling it, publishing it elsewhere and taking it apart are not allowed: see [LICENSE](LICENSE). The source code is not published.
+Free to use, at home and at work. Selling it, publishing it elsewhere, taking it apart and training AI models on it (Claude excepted) are not allowed: see [LICENSE](LICENSE). The source code is not published.
