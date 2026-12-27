@@ -1,46 +1,61 @@
-# FarPaw
+<p align="center"><img src="images/farpaw.png" width="120" alt="FarPaw"></p>
+<h1 align="center">FarPaw</h1>
+<p align="center">A remote desktop for the home network: a paw that reaches the other computer.</p>
+<p align="center"><b><a href="https://github.com/Drhvosh/FarPaw/releases/latest">Download</a></b> · <a href="guide/GUIDE.en.md">Guide</a> · <a href="README.ru.md">Русский</a> · <a href="for-assistants/FOR-ASSISTANTS.md">For AI assistants</a></p>
 
-A remote desktop for the home network: a paw that reaches the other computer. You see the screen of one Windows PC on another and work with its mouse and keyboard, with very little delay.
+![Six computers in a grid](guide/images/grid.png)
 
-**[Download the latest version](https://github.com/Drhvosh/FarPaw/releases/latest)** (one archive with both programs and a short guide)
+You see the screen of one Windows PC on another and work there with your mouse and keyboard, with very little delay. Free, without an account and without a cloud: the picture never leaves your network.
 
-> Краткая инструкция на русском лежит в архиве: `START-HERE.txt`.
+## Why another one
+
+It was made by one person for his own computers, because he wanted less delay, sharper text and less traffic than what he had. He and the first friend who tried it now prefer it to Parsec and Moonlight on their own machines. That is the impression of two people and not a benchmark, so try it on yours: `Ctrl+Alt+Shift+S` shows the delay and the traffic as they are.
 
 ## What it does
 
 - **Little delay.** The graphics card captures, compresses and shows the picture (AMD, NVIDIA or Intel, H.264 or H.265). Without a suitable card the processor does it.
-- **Sharp text.** With an AMD or NVIDIA card in the host the picture keeps a constant quality, and a screen that stands still costs no traffic.
-- **Finds your computers by itself** and remembers them.
-- **Everything about the picture can be changed while you are connected:** traffic limit, resolution, frame rate, codec, monitor.
-- **Comes back by itself** after bad Wi-Fi, a restarted computer or a crashed graphics driver.
-- **Shared clipboard** for text.
-- **Calls:** a script or an agent on the PC can call you with a card, a sound or an alarm (`CALLS.md` in the archive).
+- **Sharp text, little traffic.** With an AMD or NVIDIA card in the host the picture keeps a constant quality, and a screen that stands still costs next to nothing.
+- **Many computers at once,** each in a window of its own, and a grid to arrange them. Drag a computer from the list into a cell, and it opens there.
+- **Files:** drag them onto the picture, and they are on the desktop of the other computer.
+- **Shared clipboard** for text, which a bot on the other computer cannot fill up.
+- **Finds your computers by itself** and comes back by itself after bad Wi-Fi, a restart or a crashed graphics driver.
+- **Updates all your computers with one button,** and never without it. Every update is signed, and every computer checks that by itself.
+- **Calls:** a script or an AI agent on the PC can call you with a card, a sound or an alarm.
 
-## What you need
-
-- Two PCs with 64-bit Windows 10 or 11 in the same home network, better by cable than over Wi-Fi.
-- Nothing else has to be installed.
+| The list of machines | The grid | The updates |
+|---|---|---|
+| ![List](guide/images/list.png) | ![Grid](guide/images/grid-settings.png) | ![Updates](guide/images/updates.png) |
 
 ## Getting started
 
-1. Download `FarPaw-<version>.zip` from [Releases](https://github.com/Drhvosh/FarPaw/releases/latest) and unpack it.
-2. On the PC you want to control: copy the whole folder `FarPaw-Host` there, run `FarPaw.Host.exe`, set a password and allow private networks when Windows Firewall asks.
-3. On the PC you control from: run `FarPaw.Client.exe`, choose the first PC in the list and enter the password.
+You need two PCs with 64-bit Windows 10 or 11 in the same network, better by cable than over Wi-Fi.
 
-The programs are not code-signed, so Windows may say "Windows protected your PC". Choose "More info", then "Run anyway". The SHA-256 of the archive stands in the release notes.
+1. Download `FarPaw-<version>.zip` from [Releases](https://github.com/Drhvosh/FarPaw/releases/latest) and unpack it. (`farpaw-update.json` beside it is for the program itself.)
+2. **On the PC you want to control:** copy the whole folder `FarPaw-Host` there, run `FarPaw.Host.exe`, choose a password and allow private networks when Windows asks.
+3. **On the PC you control from:** run `FarPaw.Client.exe`, press **Connect** at the first PC in the list and enter the password.
+
+The programs are not code-signed, so Windows may say "Windows protected your PC". Choose **More info**, then **Run anyway**. The SHA-256 of the archive stands in the release notes.
+
+Everything else is in the guide: **[English](guide/GUIDE.en.md)** · **[Русский](guide/GUIDE.ru.md)**. The same pages are in the archive.
+
+## Do you work with an AI assistant?
+
+Give it [FOR-ASSISTANTS.md](for-assistants/FOR-ASSISTANTS.md): how to set FarPaw up, find out what is wrong, and what to keep its hands off. If it runs on the PC itself, it can also [call you](for-assistants/CALLS-FOR-AGENTS.md) when it needs a decision.
 
 ## What it does not do
 
-- It does not work over the internet: the host accepts connections from the local network only.
-- No sound and no file transfer.
+- It does not work over the internet by itself: a host accepts connections from its own network and from a VPN such as Tailscale.
+- No sound, and no files from the other computer to yours.
 - The lock screen, the sign-in screen and the questions of User Account Control cannot be seen or answered remotely.
+- Windows only. A phone app for Android exists and will come later.
 - Tried so far with AMD and NVIDIA cards on Windows 10 and 11. Reports about other computers are welcome under [Issues](https://github.com/Drhvosh/FarPaw/issues).
 
 ## Security
 
 - One password opens a host completely: whoever knows it can do everything there that you can. Use a long one that you have nowhere else.
 - The connection is encrypted (TLS, and AES-256-GCM for the picture). The host stores only a verifier of the password, and blocks an address after five wrong ones.
-- The program sends nothing to the internet: no telemetry, no accounts.
+- The only thing that goes to the internet is the client's question to GitHub whether there is a new version. It can be turned off. No telemetry, no accounts.
+- Nothing is installed without your press of a button, and nothing that is not signed with the key of the maker, which is not on GitHub.
 - Turn on "with administrator rights" in the host only if you need it.
 
 ## Licence
