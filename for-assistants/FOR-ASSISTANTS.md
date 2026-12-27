@@ -87,7 +87,8 @@ Updates are signed, and the programs check that by themselves. If a program says
 
 ```
 FarPaw.Host.exe                      starts the host, or shows the window of the one that runs
-FarPaw.Host.exe --install            installs this copy (asks Windows for administrator rights)
+FarPaw.Host.exe --install --limited  installs this copy, like the switch "Start with Windows"; Windows asks for permission once
+FarPaw.Host.exe --install            the same, but the host then runs with administrator rights: only if the person wants that
 FarPaw.Host.exe --uninstall          removes the installed host; the settings stay
 FarPaw.Host.exe --allow-in-firewall  what the button does
 FarPaw.Client.exe                    the list of machines
