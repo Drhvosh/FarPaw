@@ -2,7 +2,7 @@
 
 A remote desktop for the home network: a paw that reaches the other computer. You see the screen of one Windows PC on another and work with its mouse and keyboard, with very little delay.
 
-**[Download the latest version](https://github.com/drhvosh-byte/FarPaw/releases/latest)** (one archive with both programs and a short guide)
+**[Download the latest version](https://github.com/Drhvosh/FarPaw/releases/latest)** (one archive with both programs and a short guide)
 
 > Краткая инструкция на русском лежит в архиве: `START-HERE.txt`.
 
@@ -23,7 +23,7 @@ A remote desktop for the home network: a paw that reaches the other computer. Yo
 
 ## Getting started
 
-1. Download `FarPaw-<version>.zip` from [Releases](https://github.com/drhvosh-byte/FarPaw/releases/latest) and unpack it.
+1. Download `FarPaw-<version>.zip` from [Releases](https://github.com/Drhvosh/FarPaw/releases/latest) and unpack it.
 2. On the PC you want to control: copy the whole folder `FarPaw-Host` there, run `FarPaw.Host.exe`, set a password and allow private networks when Windows Firewall asks.
 3. On the PC you control from: run `FarPaw.Client.exe`, choose the first PC in the list and enter the password.
 
@@ -34,7 +34,7 @@ The programs are not code-signed, so Windows may say "Windows protected your PC"
 - It does not work over the internet: the host accepts connections from the local network only.
 - No sound and no file transfer.
 - The lock screen, the sign-in screen and the questions of User Account Control cannot be seen or answered remotely.
-- Tried so far with AMD and NVIDIA cards on Windows 10 and 11. Reports about other computers are welcome under [Issues](https://github.com/drhvosh-byte/FarPaw/issues).
+- Tried so far with AMD and NVIDIA cards on Windows 10 and 11. Reports about other computers are welcome under [Issues](https://github.com/Drhvosh/FarPaw/issues).
 
 ## Security
 
