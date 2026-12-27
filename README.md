@@ -5,6 +5,8 @@
 
 ![The tests, recorded from the client's window](guide/images/tests.webp)
 
+<p align="center"><sub>Recorded from the client's window, with the numbers it measured in that very second. The recording is smaller, has 12 pictures a second and is compressed once more: the real picture has 60 and is sharper.</sub></p>
+
 You see the screen of one Windows PC on another and work there with your mouse and keyboard, with very little delay. Free, without an account and without a cloud: the picture never leaves your network.
 
 ## Why another one
@@ -15,7 +17,7 @@ FarPaw is made by two: the ideas, the decisions and the testing on real computer
 
 ## What it does
 
-- **Little delay.** 4 to 5 ms from screen to screen, as the program itself measures it on [the two PCs described here](guide/HOW-IT-WORKS.en.md#what-was-measured). The graphics card captures, compresses and shows the picture (AMD, NVIDIA or Intel, H.264 or H.265). Without a suitable card the processor does it.
+- **Little delay.** FarPaw itself adds 4 to 5 ms, from the captured picture to the finished one (monitors not included), measured on [the two PCs described here](guide/HOW-IT-WORKS.en.md#what-was-measured). The graphics card captures, compresses and shows the picture (AMD, NVIDIA or Intel, H.264 or H.265). Without a suitable card the processor does it.
 - **Sharp text, little traffic.** With an AMD or NVIDIA card in the host the picture keeps a constant quality, and a screen that stands still costs next to nothing.
 - **Many computers at once,** each in a window of its own, and a grid to arrange them. Drag a computer from the list into a cell, and it opens there.
 - **Files:** drag them onto the picture, and they are on the desktop of the other computer.

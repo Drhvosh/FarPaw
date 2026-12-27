@@ -25,7 +25,7 @@ Four rules are behind most of it:
 
 ## Where the delay was hiding
 
-An early version had about 11 ms between the two screens, the current one has 4 to 5 on the same computers. What made the difference:
+An early version added about 11 ms, the current one adds 4 to 5 on the same computers. What made the difference:
 
 1. **Asking Windows for the picture at the right moment.** Windows draws the desktop once per refresh of the monitor. A program that asks at the wrong time waits for the next one. FarPaw knows when the next picture is due and is there a fraction of a millisecond later.
 2. **Waiting without standing in the way.** The usual way of waiting for a picture holds a lock that NVIDIA's compressor needs in order to finish the one before. Every picture came out only when the next one arrived. It took a while to find, because each part on its own was fast.
@@ -39,7 +39,7 @@ Version 0.16.0, 28 December 2026. Host: Ryzen 5 5600G with a GTX 1050 Ti, Window
 
 ![The tests, recorded](images/tests.webp)
 
-*Recorded from the client's window, with the numbers that it measured in that very second. The recording has 12 pictures a second and is compressed once more; the real one has 60 and is sharper.*
+*Recorded from the client's window, with the numbers that it measured in that very second. The recording has 12 pictures a second, is smaller and compressed once more; the real picture has 60 and is sharper.*
 
 | On the host's screen | 60 Hz monitor: delay | traffic | 240 Hz virtual display: delay | traffic |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ Version 0.16.0, 28 December 2026. Host: Ryzen 5 5600G with a GTX 1050 Ti, Window
 
 That is 60 pictures a second in the first case and 210 to 235 in the second. No packet was lost, and the slowest single picture took 18 ms.
 
-- **Delay** runs from the moment Windows hands over the changed picture on the host to the moment the finished one goes to the graphics card of the client for display. The program measures it itself, and shows it to you with `Ctrl+Alt+Shift+S`.
+- **Delay** is what FarPaw itself adds. It runs from the moment Windows hands over the changed picture on the host to the moment the finished one goes to the graphics card of the client for display. The program measures it itself, and shows it to you with `Ctrl+Alt+Shift+S`.
 - **What it does not contain:** the wait before Windows draws the change (see 4 above), the drawing on the client, and the two monitors. Whoever measures with a camera will see more, with this program as with any other.
 - **What it is not:** a comparison with other programs. Each counts its own way, so their numbers cannot stand side by side. That needs a camera and one scene for all.
 - A computer with a slower graphics card, or Wi-Fi instead of the cable, will have more.
