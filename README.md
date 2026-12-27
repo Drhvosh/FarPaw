@@ -54,7 +54,7 @@ Give it [FOR-ASSISTANTS.md](for-assistants/FOR-ASSISTANTS.md): how to set FarPaw
 - No sound, and no files from the other computer to yours.
 - The lock screen, the sign-in screen and the questions of User Account Control cannot be seen or answered remotely.
 - Windows only. A phone app for Android exists and will come later.
-- Tried so far with AMD and NVIDIA cards on Windows 10 and 11. Reports about other computers are welcome under [Issues](https://github.com/Drhvosh/FarPaw/issues).
+- Tried so far with AMD and NVIDIA cards on Windows 10 and 11, also in virtual machines that share an NVIDIA card. Not with Intel yet: reports about other computers are welcome under [Issues](https://github.com/Drhvosh/FarPaw/issues).
 
 ## Security
 

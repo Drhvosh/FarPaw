@@ -44,6 +44,7 @@ The line **Connect to** shows the computer's address. You need it if the client 
 - **⋯** on the right: rename it, copy its address, or forget it together with its password.
 - **+** at the top adds a computer by its address.
 - The version number at the lower right opens the [updates](#updates).
+- While the client runs there is a **paw** by the clock: a click on it opens the list. When you close the list for the first time, FarPaw asks once whether to stay by the clock or to exit. The menu of the paw, at a right click, changes that later.
 
 ## Several computers and the grid
 

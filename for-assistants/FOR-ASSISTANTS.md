@@ -1,6 +1,6 @@
 # FarPaw, for assistants
 
-For an AI assistant (Claude, ChatGPT, Codex, Cursor or another) whose person uses FarPaw and asks for help with it. Everything here is checked against version 0.16.0.
+For an AI assistant (Claude, ChatGPT, Codex, Cursor or another) whose person uses FarPaw and asks for help with it. Everything here is checked against version 0.17.0.
 
 **For the person:** give this file to your assistant, or say: *Read FOR-ASSISTANTS.md and help me set up FarPaw.* An assistant that runs commands on your PC can check most things by itself; one in a browser can tell you what to press.
 
@@ -71,6 +71,7 @@ Get-ChildItem "$env:LOCALAPPDATA\FarPaw\logs\client-*.log" | Sort-Object LastWri
 | "Too many wrong passwords" | five wrong ones; blocked for a minute, longer each time | wait; do not keep trying |
 | "The host certificate changed" | Windows or the host was reinstalled | compare the number with the one in the host's window; if nobody reinstalled anything, do not connect |
 | Clicks do nothing in one window | that program runs as administrator, the host does not | **with administrator rights** in the host |
+| The client was closed, but it still runs | it stays by the clock if the person has chosen so | the menu of the paw by the clock: **Exit**, or take the tick away |
 | A black picture or a message about the lock screen | the PC is locked, or shows a UAC question | somebody has to be at that PC |
 | H.265 cannot be chosen | no HEVC decoder on the client PC | the free HEVC extension, or stay with H.264 |
 | "…does not take files / updates yet" | the host is older than 0.15.0 / 0.16.0 | update it by hand, once |
