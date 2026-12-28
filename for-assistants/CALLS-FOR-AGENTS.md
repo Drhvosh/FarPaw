@@ -113,7 +113,7 @@ for the phone up to a day, an alarm for as long as it takes. But do not count on
 | 0 | it rang, or was answered, or waits because the person sleeps |
 | 1 | not passed on: the host does not run on this PC, or its switch "Calls" is off. Say so in the chat; trying again in a loop does not help |
 | 2 | something is wrong with the arguments; it says what |
-| 3 | a question that nobody answered in time |
+| 3 | a question that nobody answered in time, or whose host has ended and has not come back within five minutes |
 
 Limits: 1000 characters of text, three answers of 60 characters each, 30 calls a minute. `--from` is the name of your project, the same every time: `--off` goes by it. An agent that works in the cloud or in a
 closed sandbox cannot reach this PC. All options, the sounds, and the pipe for programs that do not want to start a command: `CALLS.md`, beside this file.

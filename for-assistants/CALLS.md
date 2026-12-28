@@ -36,6 +36,8 @@ FarPaw.Call --alive MyBot --stop
 
 Exit code: 0 it rang, or was answered, or waits because the person sleeps; 1 it could not be passed on (the host is not running, or its switch is off); 2 wrong arguments; 3 no answer.
 
+If the host starts anew while a question waits, for an update or after a crash, the command waits up to five minutes for it and asks once more. It hands nothing to a program of another user that has taken the host's place.
+
 After a call it prints where it rang: `Rang on this PC and on POCO F8 Pro.` A phone is named only if the call has really arrived there and can be heard.
 
 **An alarm** sounds until the person reacts on any device, or until the program turns it off with `--off`; nothing else ends it, not even a day. So a program that rings one should turn it off
@@ -68,7 +70,7 @@ A sound is chosen by its name. Eight are always there, on the PC and on the phon
 |---|---|---|---|
 | `call` | somebody wants you (without `--sound`) | `urgent` | it cannot wait (`--urgent`) |
 | `done` | good news: something is finished | `urgent-question` | work stands still until you answer (`--urgent --ask`) |
-| `question` | it waits for an answer (`--ask`) | `silent` | a program that promised to report has not |
+| `question` | it waits for an answer (`--ask`) | `silent` | a program that promised to report has not (it does not mean "without a sound") |
 | `trouble` | something went wrong, but it can wait | | |
 | `back` | a program that had fallen silent reports again | | |
 

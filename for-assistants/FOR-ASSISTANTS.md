@@ -1,6 +1,6 @@
 # FarPaw, for assistants
 
-For an AI assistant (Claude, ChatGPT, Codex, Cursor or another) whose person uses FarPaw and asks for help with it. Everything here is checked against version 0.17.2.
+For an AI assistant (Claude, ChatGPT, Codex, Cursor or another) whose person uses FarPaw and asks for help with it. Everything here is checked against version 0.17.3.
 
 **For the person:** give this file to your assistant, or say: *Read FOR-ASSISTANTS.md and help me set up FarPaw.* An assistant that runs commands on your PC can check most things by itself; one in a browser can tell you what to press.
 
@@ -64,9 +64,9 @@ Get-ChildItem "$env:LOCALAPPDATA\FarPaw\logs\client-*.log" | Sort-Object LastWri
 
 | What the person sees | Most likely | What helps |
 |---|---|---|
-| The host is not in the list | another network, "Visible on the network" off, or UDP 47801 blocked | **+** with the address; then the firewall |
+| The host is not in the list | the PC sleeps (FarPaw keeps it awake only while a client is connected, and cannot wake it), another network, "Visible on the network" off, or UDP 47801 blocked | Settings → System → Power: sleep Never; **+** with the address; then the firewall |
 | "The host does not answer" | the host does not run, or TCP 47800 is blocked | start the host; **Allow in firewall** |
-| The login works, "No video is arriving" | UDP is blocked | **Allow in firewall**; network profile Private |
+| The login works, "No video is arriving" | UDP is blocked; or that PC has two addresses in the same network (cable and Wi-Fi) and was entered by one of them | **Allow in firewall**; network profile Private; connect to the entry that the list has found by itself |
 | The login works, "The screen of the host gives no picture" | Windows has switched the display off there; a host before 0.17.2 does not wake it | click into the window and press Shift; update the host |
 | A firewall rule exists, and still nothing | Windows' own question was closed or left unanswered: that makes rules that block, and they win | **Allow in firewall** removes them and makes a new one |
 | "Too many wrong passwords" | five wrong ones; blocked for a minute, longer each time | wait; do not keep trying |
@@ -74,8 +74,15 @@ Get-ChildItem "$env:LOCALAPPDATA\FarPaw\logs\client-*.log" | Sort-Object LastWri
 | Clicks do nothing in one window | that program runs as administrator, the host does not | **with administrator rights** in the host |
 | The client was closed, but it still runs | it stays by the clock if the person has chosen so | the menu of the paw by the clock: **Exit**, or take the tick away |
 | A black picture or a message about the lock screen | the PC is locked, or shows a UAC question | somebody has to be at that PC |
-| H.265 cannot be chosen | no HEVC decoder on the client PC | the free HEVC extension, or stay with H.264 |
+| "The host cannot show its screen any more. No monitor found…" | the only monitor is unplugged or switched off, or the laptop's lid is closed | a monitor, an HDMI dummy plug or a virtual display |
+| "This PC has no graphics card that can play video" | the client runs in a virtual machine without a graphics card, or with Microsoft's basic driver | another PC, or the card's own driver |
+| "This Windows has no Media Foundation" | a Windows N | Microsoft's Media Feature Pack |
+| The pointer never changes its shape | no mouse is connected to the host's PC | plug in any mouse |
+| Of several virtual machines only one is in the list | they were copied together with the host and have one certificate | remove the certificate `CN=FarPaw Host` from the user's store on the copy and start the host anew; the client then asks about it |
+| Pale or glaring colours | HDR is on at the host | turn HDR off there |
+| H.265 cannot be chosen | no HEVC decoder on the client PC | "HEVC Video Extensions" from the Microsoft Store (about a dollar), or stay with H.264 |
 | "…does not take files / updates yet" | the host is older than 0.15.0 / 0.16.0 | update it by hand, once |
+| "It has taken the update, but has not come back with it yet" | the new version does not start there, or the PC is slow | wait five minutes: from 0.17.3 on the version before comes back by itself; then the log `update-*.log` in `C:\Windows\System32\config\systemprofile\AppData\Local\FarPaw\logs` |
 | "The update did not work" at the client itself | a client before 0.17.1 cannot replace itself | update it by hand, once: end FarPaw.Client, start the one from the new archive |
 
 For delay or stutter, let the person press `Ctrl+Alt+Shift+S` and read the numbers to you. *network* high: Wi-Fi, use a cable. *host* high: the graphics card over there is busy, a game for example; try **Compressed by** in the host or fewer FPS. *decode* high: the graphics driver of the client PC.

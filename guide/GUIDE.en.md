@@ -10,8 +10,10 @@ FarPaw shows the screen of one computer on another and lets you work there with 
 ## What you need
 
 - Two computers with 64-bit Windows 10 or 11 in the same home network. A cable is better than Wi-Fi.
-- A graphics card from AMD, NVIDIA or Intel with its usual driver. Without a suitable one the processor compresses the picture; that works, too.
-- Nothing else has to be installed.
+- A graphics card from AMD, NVIDIA or Intel with its usual driver. On the computer you want to control, the processor can do its work, too. The computer you control from needs a card that can play video: a virtual machine without one will not do.
+- Nothing else has to be installed. Only Windows N needs Microsoft's Media Feature Pack (Settings → System → Optional features).
+
+There is no sound. Games that turn the camera with the mouse do not work well: the mouse is sent as a place on the screen, not as a movement.
 
 FarPaw does not work directly over the internet: a host accepts connections from its own network only, and from a VPN such as Tailscale.
 
@@ -50,6 +52,8 @@ The line **Connect to** shows the computer's address. You need it if the client 
 
 Every **Connect** opens one more window. **Open all** opens every machine with a tick that is online. A machine can have a tick when its password is saved.
 
+If one of them does not let you in, the others open all the same, and the list says which one it was.
+
 You may close the list: while computers are open it only hides. The button with the lines in the bar of any window brings it back, and so does starting the program again.
 
 ![Six computers in a grid](images/grid.png)
@@ -76,7 +80,7 @@ Hold `Ctrl+Alt+Shift` and press:
 |---|---|
 | `F` | full screen and back |
 | `M` | shows or hides the settings |
-| `S` | shows delay and traffic over the picture |
+| `S` | shows or hides delay and traffic over the picture |
 | `Z` | gives the keyboard back to your own computer |
 | `Q` | disconnects |
 
@@ -86,7 +90,7 @@ Hold `Ctrl+Alt+Shift` and press:
 
 ![The settings](images/bar-settings.png)
 
-Everything can be changed while you are connected.
+Everything can be changed while you are connected, and every computer keeps its own settings.
 
 | Setting | What it means |
 |---|---|
@@ -94,12 +98,14 @@ Everything can be changed while you are connected.
 | **Bitrate** | the most traffic the picture may use. With an AMD or NVIDIA card in the host a still screen costs next to nothing, and the limit matters only in heavy motion |
 | **Resolution** | 100% is the monitor's own. Less means less traffic and less detail |
 | **FPS** | frames a second. At first it follows the host's monitor, which gives the least delay |
-| **Codec** | H.264 works everywhere. H.265 needs less traffic, and on the client's computer the free HEVC extension from the Microsoft Store |
+| **Codec** | H.264 works everywhere. H.265 needs less traffic, and on the client's computer “HEVC Video Extensions” from the Microsoft Store, which cost about a dollar |
 | **Mode** | Speed is the fastest, Quality compresses a little better for 1–2 ms more |
+
+On Wi-Fi, lower the **Bitrate** if the picture stops again and again.
 
 ![The buttons of the window](images/bar-buttons.png)
 
-The buttons on the right: help for the keys, the list of machines, show the settings, show the delay, full screen, disconnect.
+The buttons on the right: help for the keys, the list of machines, show the settings, show the delay, full screen, disconnect. In full screen a small button in the middle of the upper edge leads back.
 
 ## Files
 
@@ -115,7 +121,7 @@ Copy text on one computer and paste it on the other with the usual `Ctrl+C` and 
 
 - While you work in another program, nothing touches your clipboard.
 - What a program or a bot over there copies stays there. Beside a bot that does it all the time only `Ctrl+C`, `Ctrl+X` and `Ctrl+Insert` bring a text over, and not the "Copy" of a menu.
-- Passwords from a password manager stay where they are.
+- A password from a password manager stays where it is if the manager marks it as secret, as most programs do. One that is copied like any other text, in a browser extension for example, does go across.
 
 ## A host that is always there
 
@@ -124,6 +130,10 @@ Turn on **Start with Windows** in the host. Windows asks for permission once, an
 - the host lives in `C:\Program Files\FarPaw\Host` and starts when you sign in to Windows;
 - after a crash it is back within a minute;
 - it can be [updated from another computer](#updates).
+
+**The computer must not go to sleep.** FarPaw keeps it awake only while you are connected, and cannot wake it up; by itself Windows sends a computer to sleep after some minutes. Settings → System → Power: sleep **Never**. The screen may go off: the host wakes it. After a restart somebody has to sign in to Windows there before it can be reached.
+
+A virtual machine that is copied together with its host has the same certificate as the original, and the client takes the two for one. Install the host after copying.
 
 Minimised, the host hides next to the clock. Windows 11 puts new icons behind the arrow **^**; drag the ginger cat out of there. Or start the host once more, and its window opens.
 
@@ -178,10 +188,12 @@ There are files for the assistants themselves in the folder `for-assistants`: `F
 
 | What happens | What to do |
 |---|---|
-| The computer is not in the list | Check that the host runs and **Visible on the network** is on. Or press **+** and enter the address from the host's window |
+| The computer is not in the list | Perhaps it sleeps: see [above](#a-host-that-is-always-there). Then check that the host runs and **Visible on the network** is on. Or press **+** and enter the address from the host's window |
 | It does not connect | The network has to be "Private" on both computers: Settings → Network & internet → properties of the connection |
 | It connects, but there is no picture | Mostly the firewall: press **Allow in firewall** in the host. Or the screen over there has been switched off because nobody was there. A host from version 0.17.2 on wakes it by itself; help an older one: click into the window and press Shift |
 | "Too many wrong passwords" | Wait a minute and try again. Forgotten: **Change password…** in the host's window |
+| The pointer is always an arrow, or not there | No mouse is connected to that computer, and Windows then tells nothing about the pointer. Plug in any mouse |
+| The colours are pale or too bright | HDR is on there. `Win+Alt+B` turns it off |
 | Somebody took the connection over | A host shows itself to one client at a time: whoever connects last |
 | Clicks do nothing in some windows | They run as administrator. Turn on **with administrator rights** in the host |
 | The connection is lost | Nothing: the window connects again by itself for five minutes |
@@ -193,4 +205,4 @@ Still stuck? **Log folder** in the host opens the logs; the client's are in the 
 
 - The host: Settings → Apps → **FarPaw Host**. If it was never installed, just delete its folder.
 - The client: delete its folder.
-- Settings and saved passwords are in `%APPDATA%\FarPaw`. Delete that folder as well if you want nothing left.
+- Settings and saved passwords are in `%APPDATA%\FarPaw`, the logs in `%LOCALAPPDATA%\FarPaw`. Delete both folders as well if you want nothing left. The host's certificate stays in Windows' own store; it is of no use to anybody without the host.
