@@ -151,7 +151,7 @@ When it starts, the client asks GitHub whether there is a new version. If so, **
 2. Leave a tick at the computers to update: this client, the host on this computer, and the other hosts.
 3. Press **Update** and confirm.
 
-The client fetches the new version once and brings it to every computer. Each host is away for some seconds and comes back; the programs on it run on. The client itself comes last and opens the computers again that were open.
+The client fetches the new version once and brings it to every computer. Each host is away for some seconds and comes back; the programs on it run on. You can go on working meanwhile, also while the new version is still on its way. The client itself comes last. If computers are open, it waits until you press **Restart FarPaw**, and then opens them again.
 
 - Hosts can be updated from here if they are version 0.16.0 or later, have **Start with Windows** turned on, and their password is saved in the client. Update an older one by hand, once: start `FarPaw.Host.exe` from the new folder on that computer, and it offers to replace the old one.
 - Every update is signed. Every computer checks the signature by itself and installs nothing foreign and nothing old.
@@ -162,6 +162,7 @@ The client fetches the new version once and brings it to every computer. Each ho
 - **A cable instead of Wi-Fi.** That matters more than any setting.
 - **Full screen** (`Ctrl+Alt+Shift+F`) has the least delay.
 - **A fast monitor on the host.** Windows draws the desktop at the rate of the main monitor, and at 60 Hz a change waits up to 16.7 ms. At 144 or 240 Hz it waits less.
+- **A virtual machine with two monitors.** Beside the monitor of the graphics card it often has an emulated one (Proxmox: "Standard VGA" and the like). If the emulated one is the main monitor, the host makes the card's monitor the main one while you are connected: the card can compress the picture, and the icons by the clock are where you see them. Afterwards everything is put back. The emulated one stays on, so the console of the virtual machine keeps working. Whoever does not want that writes `"UseCardMonitor": false` into `host.json` while the host is closed.
 - **A virtual display.** If a driver for one is installed on the host (VirtualDisplayDriver by MTT1337, for example), the host turns it on at its highest rate while you are connected, and puts everything back afterwards. FarPaw installs no driver itself. The switch is **Virtual display**.
 - **See where the time goes:** `Ctrl+Alt+Shift+S`. *host* is capturing and compressing over there, *network* the way here, *decode* and *present* showing it.
 
@@ -182,7 +183,7 @@ There are files for the assistants themselves in the folder `for-assistants`: `F
 - The connection is encrypted. The host neither stores the password itself nor sends it over the network.
 - After five wrong passwords an address is blocked for a minute, and twice as long every time after that.
 - If the client says that a host's certificate has changed and you have not reinstalled Windows or the host there, do not connect: another computer may be answering.
-- The only thing that goes to the internet is the question to GitHub about a new version, and you can turn it off. No statistics, no accounts.
+- The only thing that goes to the internet is the question to GitHub about a new version, and you can turn it off. **What is new** asks GitHub for the texts when you open it. No statistics, no accounts.
 
 ## If something does not work
 
