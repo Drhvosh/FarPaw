@@ -65,7 +65,7 @@ To give every window its place, press the button with the four squares in the li
 1. Turn on **Arrange the windows in a grid** and choose the monitor, the rows, the columns and the gap.
 2. Drag a computer from the list into a cell, in the small map or on the monitor itself. It opens there and remembers its place.
 3. Drag a window by its bar into another cell. If that one is taken, the two change places.
-4. A double click on the bar enlarges a window to the whole monitor, with its settings. Another one brings it back into its cell.
+4. A double click on the bar of a cell shows that computer in full screen; `Ctrl+Alt+Shift+F` or the small button in the middle of the upper edge brings it back into its cell. The button with the arrows in the bar enlarges the window instead: it has its settings then, and your own taskbar stays in sight. From there a double click on the bar leads back.
 5. **Locked** keeps windows from being moved by accident. **Show the cells** draws them over the monitor.
 
 Keyboard and mouse only ever go to the window you are working in.
