@@ -180,7 +180,7 @@ There are files for the assistants themselves in the folder `for-assistants`: `F
 |---|---|
 | The computer is not in the list | Check that the host runs and **Visible on the network** is on. Or press **+** and enter the address from the host's window |
 | It does not connect | The network has to be "Private" on both computers: Settings → Network & internet → properties of the connection |
-| It connects, but there is no picture | Almost always the firewall. Press **Allow in firewall** in the host |
+| It connects, but there is no picture | Mostly the firewall: press **Allow in firewall** in the host. Or the screen over there has been switched off because nobody was there. A host from version 0.17.2 on wakes it by itself; help an older one: click into the window and press Shift |
 | "Too many wrong passwords" | Wait a minute and try again. Forgotten: **Change password…** in the host's window |
 | Somebody took the connection over | A host shows itself to one client at a time: whoever connects last |
 | Clicks do nothing in some windows | They run as administrator. Turn on **with administrator rights** in the host |

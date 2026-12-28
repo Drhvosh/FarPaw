@@ -1,6 +1,6 @@
 # FarPaw, for assistants
 
-For an AI assistant (Claude, ChatGPT, Codex, Cursor or another) whose person uses FarPaw and asks for help with it. Everything here is checked against version 0.17.0.
+For an AI assistant (Claude, ChatGPT, Codex, Cursor or another) whose person uses FarPaw and asks for help with it. Everything here is checked against version 0.17.2.
 
 **For the person:** give this file to your assistant, or say: *Read FOR-ASSISTANTS.md and help me set up FarPaw.* An assistant that runs commands on your PC can check most things by itself; one in a browser can tell you what to press.
 
@@ -67,6 +67,7 @@ Get-ChildItem "$env:LOCALAPPDATA\FarPaw\logs\client-*.log" | Sort-Object LastWri
 | The host is not in the list | another network, "Visible on the network" off, or UDP 47801 blocked | **+** with the address; then the firewall |
 | "The host does not answer" | the host does not run, or TCP 47800 is blocked | start the host; **Allow in firewall** |
 | The login works, "No video is arriving" | UDP is blocked | **Allow in firewall**; network profile Private |
+| The login works, "The screen of the host gives no picture" | Windows has switched the display off there; a host before 0.17.2 does not wake it | click into the window and press Shift; update the host |
 | A firewall rule exists, and still nothing | Windows' own question was closed or left unanswered: that makes rules that block, and they win | **Allow in firewall** removes them and makes a new one |
 | "Too many wrong passwords" | five wrong ones; blocked for a minute, longer each time | wait; do not keep trying |
 | "The host certificate changed" | Windows or the host was reinstalled | compare the number with the one in the host's window; if nobody reinstalled anything, do not connect |
@@ -75,6 +76,7 @@ Get-ChildItem "$env:LOCALAPPDATA\FarPaw\logs\client-*.log" | Sort-Object LastWri
 | A black picture or a message about the lock screen | the PC is locked, or shows a UAC question | somebody has to be at that PC |
 | H.265 cannot be chosen | no HEVC decoder on the client PC | the free HEVC extension, or stay with H.264 |
 | "…does not take files / updates yet" | the host is older than 0.15.0 / 0.16.0 | update it by hand, once |
+| "The update did not work" at the client itself | a client before 0.17.1 cannot replace itself | update it by hand, once: end FarPaw.Client, start the one from the new archive |
 
 For delay or stutter, let the person press `Ctrl+Alt+Shift+S` and read the numbers to you. *network* high: Wi-Fi, use a cable. *host* high: the graphics card over there is busy, a game for example; try **Compressed by** in the host or fewer FPS. *decode* high: the graphics driver of the client PC.
 
