@@ -20,7 +20,7 @@ FarPaw is made by two: the ideas, the decisions and the testing on real computer
 - **Little delay.** FarPaw itself adds 4 to 5 ms, from the captured picture to the finished one (monitors not included), measured on [the two PCs described here](guide/HOW-IT-WORKS.en.md#what-was-measured). The graphics card captures, compresses and shows the picture (AMD, NVIDIA or Intel, H.264 or H.265). Without a suitable card the processor does it.
 - **Sharp text, little traffic.** With an AMD or NVIDIA card in the host the picture keeps a constant quality, and a screen that stands still costs next to nothing.
 - **Many computers at once,** each in a window of its own, and a grid to arrange them. Drag a computer from the list into a cell, and it opens there.
-- **Files:** drag them onto the picture, and they are on the desktop of the other computer.
+- **Files both ways:** drop them on the other computer's desktop or into a folder that is open there; press `Ctrl+C` there and `Ctrl+V` here to get some back.
 - **Shared clipboard** for text, which a bot on the other computer cannot fill up.
 - **Finds your computers by itself** and comes back by itself after bad Wi-Fi, a restart or a crashed graphics driver.
 - **Updates all your computers with one button,** and never without it. Every update is signed, and every computer checks that by itself.
@@ -51,7 +51,7 @@ Give it [FOR-ASSISTANTS.md](for-assistants/FOR-ASSISTANTS.md): how to set FarPaw
 ## What it does not do
 
 - It does not work over the internet by itself: a host accepts connections from its own network and from a VPN such as Tailscale.
-- No sound, and no files from the other computer to yours.
+- No sound, and no pictures over the clipboard.
 - The lock screen, the sign-in screen and the questions of User Account Control cannot be seen or answered remotely.
 - Windows only. A phone app for Android exists and will come later.
 - Tried so far with AMD and NVIDIA cards on Windows 10 and 11, also in virtual machines that share an NVIDIA card. Not with Intel yet: reports about other computers are welcome under [Issues](https://github.com/Drhvosh/FarPaw/issues).
@@ -62,7 +62,7 @@ Give it [FOR-ASSISTANTS.md](for-assistants/FOR-ASSISTANTS.md): how to set FarPaw
 - The connection is encrypted (TLS, and AES-256-GCM for the picture). The host stores only a verifier of the password, and blocks an address after five wrong ones.
 - The only thing that goes to the internet is the client's question to GitHub whether there is a new version. It can be turned off. No telemetry, no accounts.
 - Nothing is installed without your press of a button, and nothing that is not signed with the key of the maker, which is not on GitHub.
-- Turn on "with administrator rights" in the host only if you need it.
+- Turn on "with administrator rights" in the host only if you need it. While a client is connected, a small part of such a host runs with the rights of Windows itself, so that clicks reach the menus of services. It can press keys and mouse buttons and nothing else, and it listens to nobody but the host.
 
 ## Licence
 

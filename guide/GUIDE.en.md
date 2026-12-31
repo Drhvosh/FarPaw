@@ -109,17 +109,22 @@ The buttons on the right: help for the keys, the list of machines, show the sett
 
 ## Files
 
-Drag files or a folder onto the picture, and they go **to the desktop of that computer**. The corner shows how far they are, and you can work on meanwhile. A click there stops them.
+Drag files or a folder onto the picture, and drop them **where they are to go: on the desktop of that computer, or into a folder that is open there**. Over any other window they go to the desktop. The corner shows how far they are, and you can work on meanwhile. A click there stops them.
 
 - Nothing is written over: a second `a.txt` becomes `a (2).txt`.
-- Host and client have to be version 0.15.0 or later.
-- From the other computer to yours it does not work yet.
+- Host and client have to be version 0.15.0 or later. With a host before 0.18.0 everything goes to the first free place of the desktop.
+
+**From the other computer to yours:** press `Ctrl+C` on the files or folders there, then `Ctrl+V` in a folder or on the desktop here. Windows shows how far it is, and can stop it.
+
+- They are fetched when you paste, not before. So keep the window of that computer open until they are here.
+- Nothing is taken away over there, not even after `Ctrl+X`.
+- Host and client have to be version 0.18.0 or later. With **Shared clipboard** turned off in the host nothing leaves that computer, files neither.
 
 ## Copy and paste
 
-Copy text on one computer and paste it on the other with the usual `Ctrl+C` and `Ctrl+V`. Text only, up to 512 KB.
+Copy text on one computer and paste it on the other with the usual `Ctrl+C` and `Ctrl+V`, up to 512 KB. Files go this way from the other computer to yours (see above), pictures not at all.
 
-- While you work in another program, nothing touches your clipboard.
+- While you work in another program, nothing touches your clipboard. The one exception is a text that you have just copied over there with `Ctrl+C`: some programs, PowerShell ISE for one, may need a second for it, and it still arrives after you have changed to another window.
 - What a program or a bot over there copies stays there. Beside a bot that does it all the time only `Ctrl+C`, `Ctrl+X` and `Ctrl+Insert` bring a text over, and not the "Copy" of a menu.
 - A password from a password manager stays where it is if the manager marks it as secret, as most programs do. One that is copied like any other text, in a browser extension for example, does go across.
 
@@ -137,7 +142,7 @@ A virtual machine that is copied together with its host has the same certificate
 
 Minimised, the host hides next to the clock. Windows 11 puts new icons behind the arrow **^**; drag the ginger cat out of there. Or start the host once more, and its window opens.
 
-Turn on **with administrator rights** only if you need to control programs that run as administrator, such as Task Manager or installers.
+Turn on **with administrator rights** only if you need to control programs that run as administrator, such as Task Manager or installers. The same goes for programs that run as a service and have an icon by the clock, Sunshine for example: without it, their open menu lets no click and no key through.
 
 The lock screen, the sign-in screen and the question "Do you want to allow this app to make changes?" cannot be seen remotely. Do not lock that computer with `Win+L`: it can only be unlocked there.
 
@@ -151,7 +156,7 @@ When it starts, the client asks GitHub whether there is a new version. If so, **
 2. Leave a tick at the computers to update: this client, the host on this computer, and the other hosts.
 3. Press **Update** and confirm.
 
-The client fetches the new version once and brings it to every computer. Each host is away for some seconds and comes back; the programs on it run on. You can go on working meanwhile, also while the new version is still on its way. The client itself comes last. If computers are open, it waits until you press **Restart FarPaw**, and then opens them again.
+The client fetches the new version once and brings it to one computer first. As soon as it runs there, all the others get it at the same time. Each host is away for some seconds and comes back; the programs on it run on. You can go on working meanwhile, also while the new version is still on its way. The client itself comes last. If computers are open, it waits until you press **Restart FarPaw**, and then opens them again.
 
 - Hosts can be updated from here if they are version 0.16.0 or later, have **Start with Windows** turned on, and their password is saved in the client. Update an older one by hand, once: start `FarPaw.Host.exe` from the new folder on that computer, and it offers to replace the old one.
 - Every update is signed. Every computer checks the signature by itself and installs nothing foreign and nothing old.
@@ -197,6 +202,7 @@ There are files for the assistants themselves in the folder `for-assistants`: `F
 | The colours are pale or too bright | HDR is on there. `Win+Alt+B` turns it off |
 | Somebody took the connection over | A host shows itself to one client at a time: whoever connects last |
 | Clicks do nothing in some windows | They run as administrator. Turn on **with administrator rights** in the host |
+| The menu of an icon by the clock stays open, and nothing can be clicked any more | The program runs as a service. The host has to be version 0.18.0 or later, with **with administrator rights** turned on |
 | The connection is lost | Nothing: the window connects again by itself for five minutes |
 | The host does not take files or updates | It is an old version. Update it by hand, once |
 

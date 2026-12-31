@@ -72,6 +72,7 @@ Get-ChildItem "$env:LOCALAPPDATA\FarPaw\logs\client-*.log" | Sort-Object LastWri
 | "Too many wrong passwords" | five wrong ones; blocked for a minute, longer each time | wait; do not keep trying |
 | "The host certificate changed" | Windows or the host was reinstalled | compare the number with the one in the host's window; if nobody reinstalled anything, do not connect |
 | Clicks do nothing in one window | that program runs as administrator, the host does not | **with administrator rights** in the host |
+| The menu of an icon by the clock (Sunshine) stays open and nothing can be clicked | that program runs as SYSTEM | host 0.18.0 or later, **with administrator rights** on; until then: the console of the VM, or end the program |
 | The client was closed, but it still runs | it stays by the clock if the person has chosen so | the menu of the paw by the clock: **Exit**, or take the tick away |
 | A black picture or a message about the lock screen | the PC is locked, or shows a UAC question | somebody has to be at that PC |
 | "The host cannot show its screen any more. No monitor found…" | the only monitor is unplugged or switched off, or the laptop's lid is closed | a monitor, an HDMI dummy plug or a virtual display |
